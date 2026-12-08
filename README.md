@@ -36,7 +36,7 @@ flowchart LR
 1. **Datos.** Una sola petición a Open-Meteo trae temperatura, humedad, viento y lluvia
    horarios para 13 puntos (zonas + cuenca alta del Guarapas en Palestina).
 2. **Incendios.** Índice meteorológico canadiense de peligro de incendio
-   ([FWI, Van Wagner 1987]([https://cfs.nrcan.gc.ca/publications?id=19927](https://ostrnrcan-dostrncan.canada.ca/entities/publication/d96e56aa-e836-4394-ba29-3afe91c3aa6c)), el mismo que usan
+   ([FWI, Van Wagner 1987](https://ostrnrcan-dostrncan.canada.ca/entities/publication/d96e56aa-e836-4394-ba29-3afe91c3aa6c)), el mismo que usan
    GWIS y EFFIS. Se calcula con los valores de las 12:00 y la lluvia de mediodía a mediodía;
    los 92 días previos estabilizan los códigos de humedad (el de sequía tiene memoria larga).
 3. **Crecientes.** Lluvia del día y de tres días promediada sobre la cuenca de cada río o
