@@ -36,7 +36,7 @@ flowchart LR
 1. **Datos.** Una sola petición a Open-Meteo trae temperatura, humedad, viento y lluvia
    horarios para 13 puntos (zonas + cuenca alta del Guarapas en Palestina).
 2. **Incendios.** Índice meteorológico canadiense de peligro de incendio
-   ([FWI, Van Wagner 1987](https://cfs.nrcan.gc.ca/publications?id=19927)), el mismo que usan
+   ([FWI, Van Wagner 1987]([https://cfs.nrcan.gc.ca/publications?id=19927](https://ostrnrcan-dostrncan.canada.ca/entities/publication/d96e56aa-e836-4394-ba29-3afe91c3aa6c))), el mismo que usan
    GWIS y EFFIS. Se calcula con los valores de las 12:00 y la lluvia de mediodía a mediodía;
    los 92 días previos estabilizan los códigos de humedad (el de sequía tiene memoria larga).
 3. **Crecientes.** Lluvia del día y de tres días promediada sobre la cuenca de cada río o
@@ -76,7 +76,7 @@ vegetal, 17 crecientes súbitas, 13 inundaciones, 6 avenidas torrenciales) y no 
 desde 2023. Por eso el registro propio de los bomberos es la fuente más valiosa, sobre todo
 para las crecientes, que los satélites no ven.
 
-## Limitaciones (honestas)
+## Limitaciones
 
 - Los modelos meteorológicos tienen celdas de 9 a 25 km: no resuelven bien los aguaceros
   convectivos de una sola microcuenca. El índice indica condiciones, no predice eventos puntuales.
@@ -125,7 +125,7 @@ web/joomla/                 módulo e instrucciones para el sitio de los bombero
 
 Este sistema entrega un **riesgo indicativo** calculado automáticamente. No reemplaza las
 alertas oficiales del IDEAM ni las instrucciones del Consejo Municipal de Gestión del Riesgo
-de Desastres (Ley 1523 de 2012). Ante una emergencia llame al 119.
+de Desastres (Ley 1523 de 2012). 
 
 ---
 
