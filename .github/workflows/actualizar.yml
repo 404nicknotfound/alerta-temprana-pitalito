@@ -1,0 +1,48 @@
+name: Actualizar riesgo
+
+on:
+  schedule:
+    # Cada 3 horas, en el minuto 17 (a la hora en punto GitHub suele retrasar las tareas programadas).
+    # Hora UTC: 00:17, 03:17... equivale a 19:17, 22:17, 01:17... en Colombia.
+    - cron: "17 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-riesgo
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Calcular riesgo con el pronóstico de Open-Meteo
+        env:
+          PYTHONPATH: src
+        run: python -m alerta.pipeline
+
+      - name: Publicar si hubo cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          if git diff --cached --quiet; then
+            echo "Sin cambios que publicar"
+            exit 0
+          fi
+          git commit -m "Riesgo actualizado $(TZ=America/Bogota date '+%Y-%m-%d %H:%M')"
+          git pull --rebase
+          git push

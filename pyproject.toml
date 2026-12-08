@@ -1,0 +1,16 @@
+[project]
+name = "alerta-temprana-pitalito"
+version = "1.0.0"
+description = "Riesgo indicativo de incendios de la cobertura vegetal y crecientes súbitas para Pitalito (Huila)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+ml = ["pandas>=2.2", "scikit-learn>=1.5"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

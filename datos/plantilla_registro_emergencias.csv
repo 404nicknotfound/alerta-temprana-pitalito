@@ -1,0 +1,3 @@
+fecha,hora,tipo,zona,vereda_o_barrio,lat,lon,area_afectada_ha,observacion
+2026-01-15,14:30,incendio_forestal,regueros,Vereda ejemplo,,,2.5,Quema de rastrojo que se salió de control (EJEMPLO: borrar esta fila)
+2026-04-20,03:10,creciente,guarapas_urbano,Barrio ejemplo,,,,Desbordamiento en la ribera (EJEMPLO: borrar esta fila)
