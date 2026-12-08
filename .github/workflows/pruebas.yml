@@ -1,0 +1,26 @@
+name: Pruebas
+
+on:
+  push:
+    paths-ignore: ["docs/data/**"]
+  pull_request: {}
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Pruebas automáticas
+        run: python -m pytest -q
+      - name: Corrida completa con datos sintéticos
+        env:
+          PYTHONPATH: src
+        run: python -m alerta.pipeline --demo --salida /tmp/riesgo.json --historial /tmp/historial
+      - name: Flujo de entrenamiento con datos sintéticos
+        run: python scripts/entrenar_modelo.py --demo --desde 2018-01-01 --hasta 2025-12-31 --salida /tmp/modelos

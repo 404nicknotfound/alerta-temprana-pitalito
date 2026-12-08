@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerta temprana de incendios y crecientes · Pitalito, Huila</title>
+<meta name="description" content="Riesgo indicativo de incendios de la cobertura vegetal y crecientes súbitas para Pitalito (Huila), hoy y los dos días siguientes. Proyecto para el Cuerpo de Bomberos Voluntarios de Pitalito.">
+<link rel="stylesheet" href="assets/riesgo.css">
+<style>
+  :root { --navy: #03213D; --amarillo: #FFB512; --indigo: #2E3482; }
+  body { margin: 0; font-family: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; color: #333; background: #F3F5F9; line-height: 1.55; }
+  .cabecera { background: var(--navy); color: #fff; padding: 2.25rem 1.25rem 2rem; }
+  .cabecera > div, main, footer > div { max-width: 1180px; margin: 0 auto; }
+  .cabecera p { margin: .25rem 0 0; color: #D5DDEA; max-width: 760px; }
+  .cabecera h1 { margin: 0; font-size: clamp(1.6rem, 3.5vw, 2.3rem); line-height: 1.15; }
+  .etiqueta { display: inline-block; background: var(--amarillo); color: var(--navy); font-weight: 700; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; padding: .2rem .6rem; border-radius: 4px; margin-bottom: .75rem; }
+  main { padding: 1.5rem 1.25rem 0; }
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 0 0 2rem; }
+  .tarjetas article { background: #fff; border: 1px solid #E2E6EE; border-radius: 12px; padding: 1.1rem 1.25rem; }
+  .tarjetas h3 { margin: 0 0 .4rem; color: #14213D; font-size: 1.05rem; }
+  .tarjetas p { margin: 0; font-size: .93rem; }
+  h2.seccion { color: #14213D; margin: 0 0 1rem; }
+  a { color: var(--indigo); }
+  footer { background: #1C1D1F; color: #CFD3DA; padding: 1.5rem 1.25rem; font-size: .88rem; margin-top: 2rem; }
+  footer a { color: var(--amarillo); }
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <div>
+    <span class="etiqueta">Proyecto de ciencia de datos · Bomberos Pitalito</span>
+    <h1>Alerta temprana de incendios forestales y crecientes en el Valle de Laboyos</h1>
+    <p>Cada tres horas se descarga el pronóstico meteorológico para el casco urbano, los ocho corregimientos y la cuenca del río Guarapas, y se calcula un nivel de riesgo indicativo para hoy y los dos días siguientes.</p>
+  </div>
+</header>
+<main>
+  <section class="bp-riesgo" data-fuente="data/riesgo.json" data-capa-base="data/mapa_base.geojson"data-leaflet="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/" data-metodologia="https://github.com/TU-USUARIO/alerta-temprana-pitalito">
+    <h2 class="bp-riesgo__titulo">Riesgo de incendios forestales y crecientes</h2>
+    <p class="bp-riesgo__sub">Pitalito, Huila: hoy y los dos días siguientes.</p>
+    <div class="bp-riesgo__app"><p class="bp-riesgo__cargando">Cargando el pronóstico…</p></div>
+    <p class="bp-riesgo__aviso">Este riesgo es indicativo y se calcula automáticamente a partir de pronósticos meteorológicos. No reemplaza las alertas oficiales del IDEAM ni las instrucciones del Consejo Municipal de Gestión del Riesgo de Desastres. Ante una emergencia llame al 119.</p>
+    <p class="bp-riesgo__credito">Desarrollado por <a href="https://www.linkedin.com/in/andresaguirregarzon/" target="_blank" rel="noopener">Andrés Felipe Aguirre Garzón</a> para el Cuerpo de Bomberos Voluntarios de Pitalito.</p>
+  </section>
+
+  <h2 class="seccion">Cómo funciona</h2>
+  <div class="tarjetas">
+    <article><h3>1. Datos</h3><p>Pronóstico horario de Open-Meteo (temperatura, humedad, viento y lluvia) con 92 días de historia para cada punto del municipio.</p></article>
+    <article><h3>2. Incendios</h3><p>Índice meteorológico canadiense de peligro de incendio (FWI), el mismo del sistema global GWIS, validado contra la tabla de referencia del método.</p></article>
+    <article><h3>3. Crecientes</h3><p>Lluvia del día y de tres días sobre la cuenca de cada río o quebrada, más el índice de precipitación antecedente que mide qué tan saturado está el suelo.</p></article>
+    <article><h3>4. Niveles</h3><p>Los umbrales se calibran con la climatología de cada punto. Una segunda fase entrena un modelo con focos de calor satelitales (NASA FIRMS) y el historial de emergencias.</p></article>
+  </div>
+</main>
+<footer>
+  <div>
+    Desarrollado por <a href="https://www.linkedin.com/in/andresaguirregarzon/">Andrés Felipe Aguirre Garzón</a> para el <a href="https://bomberospitalito.org.co/">Cuerpo de Bomberos Voluntarios de Pitalito</a>.
+    Datos meteorológicos: <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0). Mapa © colaboradores de OpenStreetMap.
+  </div>
+</footer>
+<script src="assets/riesgo.js"></script>
+</body>
+</html>

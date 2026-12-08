@@ -1,0 +1,38 @@
+{
+  "municipio": "Pitalito, Huila",
+  "zona_horaria": "America/Bogota",
+  "notas": [
+    "Coordenadas de centros poblados: DANE (vía citypopulation.de) cruzadas con OpenStreetMap; Guacacallo y puntos de río: OpenStreetMap.",
+    "tipo: urbano y corregimiento -> se calcula riesgo de incendio y de creciente local; rio -> solo creciente; auxiliar -> no se muestra, solo aporta lluvia a una cuenca.",
+    "cuenca: lista de ids cuya lluvia se promedia para el indice de creciente. Las cuencas son aproximadas: validarlas con los bomberos y con el POMCA del rio Guarapas."
+  ],
+  "zonas": [
+    {"id": "pitalito", "nombre": "Pitalito (casco urbano)", "tipo": "urbano", "lat": 1.8539, "lon": -76.0514},
+    {"id": "bruselas", "nombre": "Bruselas", "tipo": "corregimiento", "lat": 1.7770, "lon": -76.1740},
+    {"id": "la_laguna", "nombre": "La Laguna", "tipo": "corregimiento", "lat": 1.9620, "lon": -76.0840},
+    {"id": "regueros", "nombre": "Regueros", "tipo": "corregimiento", "lat": 1.9060, "lon": -76.0230},
+    {"id": "chillurco", "nombre": "Chillurco", "tipo": "corregimiento", "lat": 1.8910, "lon": -76.1430},
+    {"id": "criollo", "nombre": "Criollo", "tipo": "corregimiento", "lat": 1.8530, "lon": -76.1580},
+    {"id": "charguayaco", "nombre": "Charguayaco", "tipo": "corregimiento", "lat": 1.7820, "lon": -76.0460},
+    {"id": "palmarito", "nombre": "Palmarito", "tipo": "corregimiento", "lat": 1.7900, "lon": -76.0720},
+    {"id": "guacacallo", "nombre": "Guacacallo", "tipo": "corregimiento", "lat": 1.9499, "lon": -76.0266},
+    {
+      "id": "guarapas_urbano",
+      "nombre": "Río Guarapas (casco urbano)",
+      "tipo": "rio",
+      "lat": 1.8440,
+      "lon": -76.0514,
+      "cuenca": ["guarapas_palestina", "guarapas_quebradon", "palmarito", "charguayaco", "guarapas_urbano"]
+    },
+    {
+      "id": "calamo_urbano",
+      "nombre": "Quebrada Cálamo (casco urbano)",
+      "tipo": "rio",
+      "lat": 1.8614,
+      "lon": -76.0437,
+      "cuenca": ["calamo_urbano", "pitalito", "regueros"]
+    },
+    {"id": "guarapas_palestina", "nombre": "Cuenca alta del Guarapas (Palestina)", "tipo": "auxiliar", "lat": 1.7223, "lon": -76.1182},
+    {"id": "guarapas_quebradon", "nombre": "Río Guarapas, El Quebradón (Palestina)", "tipo": "auxiliar", "lat": 1.7683, "lon": -76.0906}
+  ]
+}
