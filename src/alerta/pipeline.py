@@ -29,7 +29,7 @@ LLUVIA_SIGNIFICATIVA = 1.0  # mm en 24 h
 
 AVISO = ("Riesgo indicativo calculado automáticamente a partir de pronósticos meteorológicos. "
          "No reemplaza las alertas oficiales del IDEAM ni las instrucciones del Consejo Municipal "
-         "de Gestión del Riesgo de Desastres. Ante una emergencia llame al 119.")
+         "de Gestión del Riesgo de Desastres")
 
 
 def dias_sin_lluvia(entradas: list[dict], hasta: str) -> int:
